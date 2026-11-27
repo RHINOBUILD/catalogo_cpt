@@ -330,6 +330,60 @@
   }
   .creator-credit{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 8px;color:var(--ink-soft);font-size:11px;font-weight:600}
   .creator-logo{display:block;width:170px;max-width:55vw;height:auto;border-radius:8px}
+  /* ---------- Seguimiento de pagos de honorarios ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+  .kpis:empty{display:none;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);}
+  .kpi span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;}
+  .kpi b{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--navy-800);margin:5px 0 2px;}
+  .kpi small{font-size:12px;color:var(--ink-soft);}
+  .kpi.alert b{color:var(--danger);}
+  .kpi.okk b{color:var(--ok);}
+  .cfg-date{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+  .cfg-date .input{width:auto;min-height:40px;padding:7px 9px;font-size:13px;}
+  .hon-table td small{color:var(--ink-soft);font-size:11.5px;}
+  .hon-table{min-width:780px;}
+  .hon-table .mono{white-space:nowrap;}
+  .hon-table .linkbtn{font-family:var(--sans);font-size:12.5px;}
+  .hon-table tbody tr[data-hid]{cursor:pointer;}
+  .hon-table tbody tr[data-hid]:hover td,.hon-table tbody tr[data-hid]:focus-visible td{background:#F2F9FA;}
+  .hon-table tbody tr[data-hid]:focus-visible{outline:2px solid var(--gold-500);outline-offset:-2px;}
+  .hon-table tr.picked td{background:#E6F5F4;}
+  .hon-table input[type=checkbox]{accent-color:#087D86;width:16px;height:16px;}
+  .hon-table tfoot td{font-weight:700;border-bottom:0;padding-top:10px;color:var(--navy-800);}
+  .pill{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap;}
+  .st-pend{background:#FFF1D2;color:#875A00;}
+  .st-fact{background:#E1F0F6;color:#145474;}
+  .st-aut{background:#E9E7FA;color:#4A3F9E;}
+  .st-pag{background:var(--ok-bg);color:var(--ok);}
+  .st-can{background:#EDF1F3;color:#6B7A86;text-decoration:line-through;}
+  .age{font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+  .age.late{color:var(--danger);font-weight:600;}
+  .bulk{position:sticky;bottom:12px;z-index:15;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--navy-900);color:#fff;border-radius:14px;padding:12px 14px;margin:12px 0 0;box-shadow:0 12px 30px rgba(8,42,67,.25);}
+  .bulk .input{min-height:36px;width:auto;padding:6px 10px;font-size:13px;background:#fff;color:var(--ink);}
+  .bulk .btn{background:#18A6AA;border-color:#18A6AA;}
+  .hon-form h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 8px;}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
+  .fgrid label,.hon-form>label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink);}
+  .fgrid .span2{grid-column:1/-1;}
+  .hon-form .input{font-size:14px;min-height:40px;padding:8px 11px;width:100%;}
+  .hon-form textarea.input{min-height:70px;resize:vertical;font-family:inherit;}
+  .hon-fila{display:grid;grid-template-columns:150px minmax(0,1fr) 150px 32px;gap:8px;align-items:start;margin-bottom:8px;}
+  .hon-fila .imp small{display:block;font-size:11px;color:var(--ink-soft);margin-top:3px;}
+  .hist{list-style:none;padding:0;margin:0;font-size:12px;color:var(--ink-soft);max-height:160px;overflow:auto;}
+  .hist li{padding:5px 0;border-bottom:1px solid var(--line);}
+  .btn.ghost.danger{color:var(--danger);border-color:#E8C4BE;}
+  .btn.ghost.danger:hover{background:var(--danger-bg);}
+  .hon-banner{margin:0 0 14px;}
+  .hon-login{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .hon-login .input{max-width:260px;}
+  @media (max-width:820px){ .kpis{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){
+    .fgrid{grid-template-columns:1fr;}
+    .hon-fila{grid-template-columns:1fr 1fr 32px;}
+    .hon-fila [name=medico]{grid-column:1/-1;order:-1;}
+    .kpi b{font-size:18px;}
+  }
 </style>
 </head>
 <body>
@@ -371,6 +425,7 @@
     <button class="tab-btn" role="tab" id="tab-pago" aria-controls="panel-pago" aria-selected="false" data-tab="pago" tabindex="-1">Calcular honorarios</button>
     <button class="tab-btn" role="tab" id="tab-multi" aria-controls="panel-multi" aria-selected="false" data-tab="multi" tabindex="-1">Cirugía con varios códigos <span class="tab-count" id="multiCount" hidden>0</span></button>
     <button class="tab-btn" role="tab" id="tab-cons" aria-controls="panel-cons" aria-selected="false" data-tab="cons" tabindex="-1">Consultas e interconsultas</button>
+    <button class="tab-btn" role="tab" id="tab-hon" aria-controls="panel-hon" aria-selected="false" data-tab="hon" tabindex="-1">Seguimiento de pagos <span class="tab-count" id="honCount" hidden>0</span></button>
   </div>
 
   <!-- =================== BUSCAR =================== -->
@@ -437,6 +492,68 @@
       <p class="hint" style="margin:0">Costos de consultas e interconsultas médicas tomados del Tabulador CPT 2025 (pestañas «Consultas e interconsultas», «Interconsultas» y tabulador de servicios no quirúrgicos). Precios en pesos mexicanos.</p>
     </div>
     <div id="consOut"><div class="skeleton"></div></div>
+  </section>
+
+  <!-- =================== SEGUIMIENTO DE PAGOS =================== -->
+  <section class="tab-panel" id="panel-hon" role="tabpanel" aria-labelledby="tab-hon">
+    <div id="honBanner"></div>
+    <div class="kpis" id="honKpis"></div>
+    <div id="honMain" hidden>
+      <div class="panel">
+        <div class="filters" style="margin-top:0">
+          <label for="honQ" class="sr-only">Buscar pagos</label>
+          <input type="search" id="honQ" class="input" autocomplete="off" placeholder="Buscar médico, paciente, expediente, CPT, folio, factura…" style="flex:2;min-width:220px">
+          <label for="honSt" class="sr-only">Estatus</label>
+          <select id="honSt" class="input" style="width:auto">
+            <option value="abiertos">Por pagar (abiertos)</option>
+            <option value="">Todos los estatus</option>
+            <option value="pendiente">Pendiente de factura</option>
+            <option value="factura">Factura recibida</option>
+            <option value="autorizado">Autorizado para pago</option>
+            <option value="pagado">Pagado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+          <label for="honRol" class="sr-only">Rol</label>
+          <select id="honRol" class="input" style="width:auto">
+            <option value="">Todos los roles</option>
+            <option>Cirujano</option><option>Anestesiólogo</option><option>1er Ayudante</option><option>2do Ayudante</option><option>Interconsulta</option><option>Otro</option>
+          </select>
+          <label class="cfg-date">Cirugía desde <input type="date" id="honDesde" class="input"></label>
+          <label class="cfg-date">hasta <input type="date" id="honHasta" class="input"></label>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:12px">
+          <div class="seg" role="group" aria-label="Vista">
+            <button type="button" data-hact="view" data-v="lista" aria-pressed="true">Registros</button>
+            <button type="button" data-hact="view" data-v="medico" aria-pressed="false">Por médico</button>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="btn ghost small" type="button" data-hact="csv">Exportar CSV</button>
+            <button class="btn ghost small" type="button" data-hact="reload">Actualizar</button>
+            <button class="btn small" type="button" data-hact="new">+ Nuevo registro</button>
+          </div>
+        </div>
+        <p class="hint">Flujo: Pendiente de factura → Factura recibida → Autorizado para pago → Pagado. Toca un registro para editarlo o marca varios para cambiar su estatus juntos.</p>
+      </div>
+      <div class="bulk" id="honBulk" hidden>
+        <b id="bulkInfo"></b>
+        <label class="sr-only" for="bulkSt">Nuevo estatus</label>
+        <select id="bulkSt" class="input">
+          <option value="factura">Factura recibida</option>
+          <option value="autorizado">Autorizado para pago</option>
+          <option value="pagado" selected>Pagado</option>
+          <option value="pendiente">Pendiente de factura</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <span id="bulkPagoFields" class="row" style="gap:8px">
+          <label class="sr-only" for="bulkFecha">Fecha de pago</label><input type="date" id="bulkFecha" class="input" title="Fecha de pago (hoy si se deja vacía)">
+          <label class="sr-only" for="bulkMetodo">Método</label><select id="bulkMetodo" class="input"><option value="">Método…</option><option>Transferencia</option><option>Cheque</option><option>Efectivo</option><option>Otro</option></select>
+          <label class="sr-only" for="bulkRef">Referencia</label><input id="bulkRef" class="input" placeholder="Referencia" maxlength="80">
+        </span>
+        <button class="btn small" type="button" id="bulkApply" data-hact="bulkapply">Aplicar</button>
+        <button class="linkbtn" type="button" data-hact="bulkclear" style="color:#BFE9E6">Quitar selección</button>
+      </div>
+      <div id="honOut"></div>
+    </div>
   </section>
 </main>
 
@@ -980,6 +1097,7 @@
             <div class="modal-actions">
               <button class="btn" type="button" data-act="printpay">Imprimir hoja de honorarios</button>
               <button class="btn ghost" type="button" data-act="addmulti" data-code="${esc(o.c)}">+ Agregar a cirugía</button>
+              <button class="btn ghost" type="button" data-hact="fromPay">Registrar para pago</button>
             </div>
           </div>
         </div>
@@ -1080,7 +1198,7 @@
             <div class="role total"><span>Total equipo</span><span class="amt">${money(teamTot)}</span></div>
             ${anyAy2 ? '' : `<label class="switch" style="margin-top:8px"><input type="checkbox" id="ay2Toggle" ${multiAy2?'checked':''}> Incluir 2do ayudante (${pct(R().pct_ayudante2)})</label>`}
             ${m.missing.length ? `<p class="warn">${m.missing.length} código${m.missing.length===1?'':'s'} sin tarifa no ${m.missing.length===1?'está':'están'} incluido${m.missing.length===1?'':'s'} en el total.</p>` : ''}
-            <div class="modal-actions"><button class="btn" type="button" data-act="printmulti">Imprimir hoja de honorarios</button></div>
+            <div class="modal-actions"><button class="btn" type="button" data-act="printmulti">Imprimir hoja de honorarios</button><button class="btn ghost" type="button" data-hact="fromMulti">Registrar para pago</button></div>
           </div>
         </div>
       </div>`;
@@ -1165,6 +1283,445 @@
   }
   fetch('consultas.json', { cache:'no-store' }).then(r => r.ok ? r.json() : null).then(renderCons).catch(() => renderCons(null));
 
+  // ---------------- Seguimiento de pagos de honorarios ----------------
+  // URL /exec del Apps Script "Pagos de honorarios" (pagos_honorarios.gs en este repositorio).
+  // Vacía = modo local: los registros se guardan solo en este navegador.
+  const PAGOS_API_URL = "";
+  const PAGOS_KEY = 'cptcat_v2_pagos';
+  const PAGOS_CLAVE_KEY = 'cptcat_v2_pagos_clave';
+  const USER_KEY = 'cptcat_v2_usuario';
+  const DIAS_ALERTA = 30;
+  const ESTATUS = [
+    { id:'pendiente',  label:'Pendiente de factura', cls:'st-pend' },
+    { id:'factura',    label:'Factura recibida',     cls:'st-fact' },
+    { id:'autorizado', label:'Autorizado para pago', cls:'st-aut' },
+    { id:'pagado',     label:'Pagado',               cls:'st-pag' },
+    { id:'cancelado',  label:'Cancelado',            cls:'st-can' }
+  ];
+  const ROL_LBL = ['Cirujano','Anestesiólogo','1er Ayudante','2do Ayudante','Interconsulta','Otro'];
+  const METODOS = ['Transferencia','Cheque','Efectivo','Otro'];
+  // Lógica compartida (navegador en modo local y Apps Script): aplica una acción a la lista de registros.
+  const PAGO_CAMPOS = ['fecha_cirugia','paciente','expediente','medico','rol','cpt','descripcion','aseguradora','autorizacion','calculado','importe','estatus','factura','fecha_factura','fecha_pago','metodo','referencia','notas'];
+  const ESTATUS_LBL = { pendiente:'Pendiente de factura', factura:'Factura recibida', autorizado:'Autorizado para pago', pagado:'Pagado', cancelado:'Cancelado' };
+  function aplicarPagos(list, action, p){
+    const now = new Date().toISOString();
+    const u = String(p.usuario || '').trim().slice(0, 80);
+    const lbl = e => ESTATUS_LBL[e] || e;
+    const limpia = r => {
+      const o = {};
+      PAGO_CAMPOS.forEach(k => {
+        if (r[k] === undefined) return;
+        if (k === 'importe' || k === 'calculado'){
+          const n = Number(r[k]);
+          o[k] = (r[k] === '' || r[k] === null || !isFinite(n)) ? '' : Math.round(n * 100) / 100;
+        } else o[k] = String(r[k] === null ? '' : r[k]).trim().slice(0, k === 'notas' ? 1000 : 200);
+      });
+      if (o.estatus !== undefined && !ESTATUS_LBL[o.estatus]) o.estatus = 'pendiente';
+      return o;
+    };
+    const hist = (r, n) => { const h = Array.isArray(r.historial) ? r.historial.slice() : []; h.push({ f: now, u: u, e: r.estatus, n: n }); return h; };
+    if (action === 'guardar'){
+      let caso = null;
+      (p.registros || []).forEach(r => {
+        const i = r.id ? list.findIndex(x => x.id === r.id) : -1;
+        const c = limpia(r);
+        if (i >= 0){
+          const old = list[i];
+          const nuevo = Object.assign({}, old, c, { actualizado: now });
+          if (nuevo.estatus === 'pagado' && !nuevo.fecha_pago) nuevo.fecha_pago = now.slice(0, 10);
+          nuevo.historial = hist(nuevo, old.estatus !== nuevo.estatus ? lbl(old.estatus) + ' → ' + lbl(nuevo.estatus) : 'Datos editados');
+          list[i] = nuevo;
+        } else {
+          if (!caso) caso = siguienteCaso(list);
+          const nuevo = Object.assign({ estatus: 'pendiente' }, c, {
+            id: 'P' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+            caso: caso, creado: now, actualizado: now, creado_por: u
+          });
+          nuevo.historial = hist(nuevo, 'Registro creado');
+          list.push(nuevo);
+        }
+      });
+    } else if (action === 'estatus'){
+      const ids = new Set(p.ids || []);
+      const est = ESTATUS_LBL[p.estatus] ? p.estatus : null;
+      if (!est) throw new Error('Estatus inválido');
+      list = list.map(r => {
+        if (!ids.has(r.id)) return r;
+        const n = Object.assign({}, r, { estatus: est, actualizado: now });
+        ['fecha_pago','metodo','referencia'].forEach(k => { if (p[k]) n[k] = String(p[k]).trim().slice(0, 200); });
+        if (est === 'pagado' && !n.fecha_pago) n.fecha_pago = now.slice(0, 10);
+        n.historial = hist(n, (r.estatus !== est ? lbl(r.estatus) + ' → ' + lbl(est) : 'Actualizado') + ' (en lote)');
+        return n;
+      });
+    } else if (action === 'eliminar'){
+      const ids = new Set(p.ids || []);
+      list = list.filter(r => !ids.has(r.id));
+    } else if (action !== 'listar') throw new Error('Acción desconocida');
+    return list;
+  }
+  function siguienteCaso(list){
+    let max = 0;
+    list.forEach(r => { const m = /^HON-(\d+)$/.exec(String(r.caso || '')); if (m) max = Math.max(max, Number(m[1])); });
+    return 'HON-' + String(max + 1).padStart(5, '0');
+  }
+  const stOf = id => ESTATUS.find(s => s.id === id) || ESTATUS[0];
+  const isOpen = r => r.estatus !== 'pagado' && r.estatus !== 'cancelado';
+  const num = v => Number(v) || 0;
+  const parseMoney = s => { const n = parseFloat(String(s ?? '').replace(/[^0-9.]/g,'')); return isFinite(n) ? n : 0; };
+  const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+  const fmtDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? `${m[3]}/${m[2]}/${m[1]}` : (s ? String(s) : '—'); };
+  const daysSince = s => { if (!/^\d{4}-\d{2}-\d{2}/.test(String(s||''))) return null; return Math.round((new Date(todayISO()+'T12:00:00') - new Date(String(s).slice(0,10)+'T12:00:00')) / 864e5); };
+  const pagosLocal = () => !PAGOS_API_URL;
+
+  let PAGOS = [];
+  let pagosLoaded = false, pagosError = '';
+  let pagosView = 'lista';
+  const pagosSel = new Set();
+
+  async function pagosApi(action, payload){
+    if (pagosLocal()){
+      let list = store.get(PAGOS_KEY) || [];
+      list = aplicarPagos(list, action, payload || {});
+      if (action !== 'listar' && !store.set(PAGOS_KEY, list)) throw new Error('No se pudo guardar en este navegador');
+      return { ok:true, registros:list };
+    }
+    const body = JSON.stringify({ ...(payload || {}), action, clave: store.get(PAGOS_CLAVE_KEY) || '' });
+    const res = await fetch(PAGOS_API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body });
+    const j = await res.json();
+    if (!j.ok){ const e = new Error(j.error || 'Error del servidor'); e.code = j.code; throw e; }
+    return j;
+  }
+
+  async function loadPagos(){
+    pagosError = '';
+    if (!pagosLoaded) renderHon();
+    try{
+      const j = await pagosApi('listar', {});
+      PAGOS = j.registros || []; pagosLoaded = true;
+      const ids = new Set(PAGOS.map(r => r.id)); [...pagosSel].forEach(id => { if (!ids.has(id)) pagosSel.delete(id); });
+    }catch(e){
+      console.error(e);
+      pagosError = e.code === 'clave' ? 'clave' : (e.message || 'Error de conexión');
+    }
+    renderHon();
+  }
+
+  function honFiltered(){
+    const terms = fold($('honQ').value.trim()).split(/\s+/).filter(Boolean);
+    const st = $('honSt').value, rol = $('honRol').value, desde = $('honDesde').value, hasta = $('honHasta').value;
+    return PAGOS.filter(r => {
+      if (st === 'abiertos' ? !isOpen(r) : (st && r.estatus !== st)) return false;
+      if (rol && r.rol !== rol) return false;
+      const f = String(r.fecha_cirugia || '').slice(0,10);
+      if (desde && f < desde) return false;
+      if (hasta && f > hasta) return false;
+      if (terms.length){
+        const k = fold([r.caso,r.medico,r.paciente,r.expediente,r.cpt,r.descripcion,r.aseguradora,r.autorizacion,r.factura,r.referencia].join(' '));
+        if (!terms.every(t => k.includes(t))) return false;
+      }
+      return true;
+    }).sort((a,b) => String(b.fecha_cirugia).localeCompare(String(a.fecha_cirugia)) || String(b.creado).localeCompare(String(a.creado)));
+  }
+
+  function honBanner(){
+    if (pagosError === 'clave') return `<div class="box hon-banner">
+        <h3>Acceso al seguimiento de pagos</h3>
+        <p class="hint" style="margin:0">Ingresa la clave que te dio Capital Humano. Se guarda en este navegador.</p>
+        <form class="hon-login" id="honLogin"><input type="password" class="input" name="clave" placeholder="Clave de acceso" autocomplete="current-password" required aria-label="Clave de acceso"><button class="btn" type="submit">Entrar</button></form>
+        ${store.get(PAGOS_CLAVE_KEY) ? '<p class="warn">La clave guardada no es válida.</p>' : ''}
+      </div>`;
+    if (pagosError) return `<p class="warn hon-banner">No se pudieron cargar los pagos: ${esc(pagosError)} <button class="linkbtn" type="button" data-hact="reload">Reintentar</button></p>`;
+    if (!pagosLoaded) return '<div class="skeleton"></div><div class="skeleton"></div>';
+    if (pagosLocal()) return `<p class="note hon-banner">Modo local: los registros se guardan solo en este navegador. Para compartirlos con el equipo, conecta el Apps Script de pagos (<span class="mono">PAGOS_API_URL</span>).</p>`;
+    return '';
+  }
+
+  function renderHon(){
+    const open = PAGOS.filter(isOpen);
+    const cnt = $('honCount'); cnt.textContent = open.length; cnt.hidden = !open.length;
+    $('honBanner').innerHTML = honBanner();
+    $('honMain').hidden = !pagosLoaded;
+    if (!pagosLoaded){
+      $('honKpis').innerHTML = ''; $('honBulk').hidden = true;
+      return;
+    }
+    // KPIs (sobre todos los registros)
+    const sum = l => l.reduce((s,r) => s + num(r.importe), 0);
+    const late = open.filter(r => (daysSince(r.fecha_cirugia) ?? 0) > DIAS_ALERTA);
+    const mes = todayISO().slice(0,7);
+    const pagMes = PAGOS.filter(r => r.estatus === 'pagado' && String(r.fecha_pago).slice(0,7) === mes);
+    const meds = new Set(open.map(r => fold(r.medico))).size;
+    $('honKpis').innerHTML = `
+      <div class="kpi"><span>Por pagar</span><b>${money(sum(open))}</b><small>${open.length} registro${open.length===1?'':'s'} abierto${open.length===1?'':'s'}</small></div>
+      <div class="kpi${late.length?' alert':''}"><span>Más de ${DIAS_ALERTA} días</span><b>${money(sum(late))}</b><small>${late.length} registro${late.length===1?'':'s'} sin pagar</small></div>
+      <div class="kpi okk"><span>Pagado este mes</span><b>${money(sum(pagMes))}</b><small>${pagMes.length} pago${pagMes.length===1?'':'s'}</small></div>
+      <div class="kpi"><span>Médicos con saldo</span><b>${meds}</b><small>con pagos pendientes</small></div>`;
+    document.querySelectorAll('[data-hact="view"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === pagosView)));
+
+    const list = honFiltered();
+    // Barra de selección
+    const selRecs = PAGOS.filter(r => pagosSel.has(r.id));
+    $('honBulk').hidden = !selRecs.length || pagosView !== 'lista';
+    $('bulkInfo').textContent = `${selRecs.length} seleccionado${selRecs.length===1?'':'s'} · ${money(sum(selRecs))}`;
+
+    if (!PAGOS.length){
+      $('honOut').innerHTML = stateHtml('💳','Aún no hay pagos registrados','Registra un pago con «+ Nuevo registro» o desde «Calcular honorarios» con el botón «Registrar para pago».');
+      return;
+    }
+    if (!list.length){ $('honOut').innerHTML = stateHtml('🔍','Sin resultados','Ningún registro coincide con los filtros.'); return; }
+
+    if (pagosView === 'medico'){
+      const g = new Map();
+      list.forEach(r => {
+        const k = fold(r.medico);
+        if (!g.has(k)) g.set(k, { k, n:r.medico, rec:[], abiertos:0, porPagar:0, pagado:0, mayor:null });
+        const x = g.get(k); x.rec.push(r);
+        if (isOpen(r)){ x.abiertos++; x.porPagar += num(r.importe); const d = daysSince(r.fecha_cirugia); if (d !== null) x.mayor = Math.max(x.mayor ?? d, d); }
+        else if (r.estatus === 'pagado') x.pagado += num(r.importe);
+      });
+      const rows = [...g.values()].sort((a,b) => b.porPagar - a.porPagar || a.n.localeCompare(b.n,'es'));
+      $('honOut').innerHTML = `<div class="box" style="margin-top:14px"><div style="overflow-x:auto"><table class="hon-table">
+        <thead><tr><th>Médico</th><th class="num">Registros</th><th class="num">Abiertos</th><th class="num">Por pagar</th><th class="num">Pagado</th><th class="num">Más antiguo</th><th></th></tr></thead>
+        <tbody>${rows.map(x => `<tr>
+          <td><b>${esc(x.n)}</b></td><td class="num">${x.rec.length}</td><td class="num">${x.abiertos}</td>
+          <td class="num"><b>${money(x.porPagar)}</b></td><td class="num">${money(x.pagado)}</td>
+          <td class="num">${x.mayor === null ? '—' : `<span class="age${x.mayor > DIAS_ALERTA ? ' late' : ''}">${x.mayor} d</span>`}</td>
+          <td class="num"><button class="linkbtn" type="button" data-hact="vermed" data-n="${esc(x.n)}">Ver registros</button> · <button class="linkbtn" type="button" data-hact="estado" data-m="${esc(x.k)}">Estado de cuenta</button></td>
+        </tr>`).join('')}</tbody>
+        <tfoot><tr><td>${rows.length} médico${rows.length===1?'':'s'}</td><td></td><td></td><td class="num">${money(rows.reduce((s,x)=>s+x.porPagar,0))}</td><td class="num">${money(rows.reduce((s,x)=>s+x.pagado,0))}</td><td></td><td></td></tr></tfoot>
+      </table></div></div>`;
+      return;
+    }
+
+    const allSel = list.every(r => pagosSel.has(r.id));
+    $('honOut').innerHTML = `<div class="box" style="margin-top:14px"><div style="overflow-x:auto"><table class="hon-table">
+      <thead><tr>
+        <th style="width:28px"><input type="checkbox" data-hselall ${allSel?'checked':''} aria-label="Seleccionar todos los registros mostrados"></th>
+        <th>Folio · fecha</th><th>Médico</th><th>Paciente</th><th>CPT · aseguradora</th><th class="num">Importe</th><th>Estatus</th><th class="num">Antigüedad</th>
+      </tr></thead>
+      <tbody>${list.map(r => { const st = stOf(r.estatus), d = daysSince(r.fecha_cirugia); return `<tr data-hid="${esc(r.id)}" tabindex="0" class="${pagosSel.has(r.id)?'picked':''}">
+        <td><input type="checkbox" data-hsel="${esc(r.id)}" ${pagosSel.has(r.id)?'checked':''} aria-label="Seleccionar ${esc(r.caso)} ${esc(r.medico)}"></td>
+        <td><span class="mono">${esc(r.caso)}</span><br><small>${esc(fmtDay(r.fecha_cirugia))}</small></td>
+        <td><b>${esc(r.medico)}</b><br><small>${esc(r.rol)}</small></td>
+        <td>${esc(r.paciente)}${r.expediente ? `<br><small>Exp. ${esc(r.expediente)}</small>` : ''}</td>
+        <td><span class="mono">${esc(r.cpt || '—')}</span>${r.aseguradora ? `<br><small>${esc(r.aseguradora)}</small>` : ''}</td>
+        <td class="num"><b>${money(r.importe)}</b></td>
+        <td><span class="pill ${st.cls}">${esc(st.label)}</span>${r.estatus === 'pagado' && r.fecha_pago ? `<br><small>${esc(fmtDay(r.fecha_pago))}${r.referencia ? ' · ' + esc(r.referencia) : ''}</small>` : (r.factura ? `<br><small>Fact. ${esc(r.factura)}</small>` : '')}</td>
+        <td class="num">${isOpen(r) && d !== null ? `<span class="age${d > DIAS_ALERTA ? ' late' : ''}">${d} d</span>` : '—'}</td>
+      </tr>`; }).join('')}</tbody>
+      <tfoot><tr><td></td><td colspan="4">${list.length} registro${list.length===1?'':'s'} mostrados</td><td class="num">${money(sum(list))}</td><td colspan="2"></td></tr></tfoot>
+    </table></div></div>`;
+  }
+
+  // ---- Formulario (alta / edición) ----
+  function filaHtml(f, removable){
+    f = f || {};
+    const imp = f.importe !== undefined && f.importe !== '' && f.importe !== null ? Math.round(num(f.importe) * 100) / 100 : '';
+    return `<div class="hon-fila">
+      <select name="rol" class="input" aria-label="Rol">${ROL_LBL.map(r => `<option${r === f.rol ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select>
+      <input name="medico" class="input" list="honMedList" placeholder="Nombre del médico" value="${esc(f.medico || '')}" maxlength="120" aria-label="Médico">
+      <div class="imp"><input name="importe" class="input mono" inputmode="decimal" placeholder="$ importe" value="${esc(imp)}" aria-label="Importe a pagar"><input type="hidden" name="calculado" value="${esc(f.calculado ?? '')}">${num(f.calculado) ? `<small>Calculado ${money(f.calculado)}</small>` : ''}</div>
+      ${removable ? '<button type="button" class="icon-btn" data-hact="rmfila" aria-label="Quitar médico">&times;</button>' : ''}
+    </div>`;
+  }
+
+  function openHonForm(rec, pre){
+    if (pagosError === 'clave' || !pagosLoaded){ showTab('hon'); toast(pagosError === 'clave' ? 'Ingresa la clave de acceso para registrar pagos' : 'Los pagos aún se están cargando'); return; }
+    const edit = !!rec, r = rec || pre || {};
+    lastFocus = document.activeElement;
+    const st = edit ? stOf(rec.estatus) : null;
+    $('mTop').innerHTML = edit ? `<span class="code">${esc(rec.caso)}</span><span class="pill ${st.cls}">${esc(st.label)}</span>` : '<span class="code">Nuevo</span>';
+    $('mTitle').textContent = edit ? 'Pago de honorarios · ' + (rec.medico || '') : 'Registrar pago de honorarios';
+    const filas = edit ? [rec] : (pre && pre.filas && pre.filas.length ? pre.filas : [{ rol:'Cirujano' }]);
+    const meds = [...new Set(PAGOS.map(x => x.medico).filter(Boolean))].sort((a,b) => a.localeCompare(b,'es'));
+    const inp = (name, label, val, extra='') => `<label>${label}<input name="${name}" class="input" value="${esc(val ?? '')}" ${extra}></label>`;
+    $('mBody').innerHTML = `<form id="honForm" class="hon-form" ${edit ? `data-id="${esc(rec.id)}"` : ''} novalidate>
+      <datalist id="honMedList">${meds.map(m => `<option value="${esc(m)}">`).join('')}</datalist>
+      <datalist id="honAsegList">${DATA.polizas.map(p => `<option value="${esc(p.id)}">`).join('')}</datalist>
+      <h4 style="margin-top:0">Datos del caso</h4>
+      <div class="fgrid">
+        ${inp('fecha_cirugia','Fecha de cirugía o servicio *', r.fecha_cirugia || todayISO(), 'type="date" required')}
+        ${inp('paciente','Paciente *', r.paciente, 'maxlength="120" required')}
+        ${inp('expediente','No. de expediente', r.expediente, 'maxlength="40"')}
+        ${inp('aseguradora','Aseguradora / póliza', r.aseguradora, 'list="honAsegList" maxlength="80"')}
+        ${inp('autorizacion','No. de autorización', r.autorizacion, 'maxlength="60"')}
+        ${inp('cpt','Código(s) CPT', r.cpt, 'maxlength="120"')}
+        <label class="span2">Descripción<input name="descripcion" class="input" value="${esc(r.descripcion || '')}" maxlength="200"></label>
+      </div>
+      <h4>${edit ? 'Médico' : 'Médicos a pagar'}</h4>
+      <div id="honFilas">${filas.map(f => filaHtml(f, !edit)).join('')}</div>
+      ${edit ? '' : '<button type="button" class="linkbtn" data-hact="addfila">+ Agregar médico</button>'}
+      ${edit ? `<h4>Pago</h4>
+      <div class="fgrid">
+        <label>Estatus<select name="estatus" class="input">${ESTATUS.map(s => `<option value="${s.id}"${s.id === rec.estatus ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label>
+        ${inp('factura','Folio de factura del médico', rec.factura, 'maxlength="60"')}
+        ${inp('fecha_factura','Fecha de factura', rec.fecha_factura, 'type="date"')}
+        ${inp('fecha_pago','Fecha de pago', rec.fecha_pago, 'type="date"')}
+        <label>Método de pago<select name="metodo" class="input"><option value="">—</option>${METODOS.map(m => `<option${m === rec.metodo ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
+        ${inp('referencia','Referencia / no. de operación', rec.referencia, 'maxlength="80"')}
+      </div>` : ''}
+      <label style="margin-top:14px">Notas<textarea name="notas" class="input" maxlength="1000">${esc(r.notas || '')}</textarea></label>
+      <div class="fgrid" style="margin-top:10px">${inp('usuario','Tu nombre (quién registra)', store.get(USER_KEY) || '', 'maxlength="80"')}</div>
+      ${edit && Array.isArray(rec.historial) && rec.historial.length ? `<h4>Historial</h4><ul class="hist">${rec.historial.slice().reverse().map(h => `<li>${esc(fmtDate(h.f))} · <b>${esc(stOf(h.e).label)}</b> · ${esc(h.n)}${h.u ? ' · ' + esc(h.u) : ''}</li>`).join('')}</ul>` : ''}
+      <p class="warn" id="honErr" hidden></p>
+      <div class="modal-actions">
+        <button class="btn" type="submit">${edit ? 'Guardar cambios' : 'Registrar'}</button>
+        <button class="btn ghost" type="button" data-hact="cancel">Cancelar</button>
+        ${edit ? '<button class="btn ghost danger" type="button" data-hact="del" style="margin-left:auto">Eliminar</button>' : ''}
+      </div>
+    </form>`;
+    $('modalBg').classList.add('open'); $('modalBg').setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    const first = $('mBody').querySelector(edit ? 'select[name=estatus]' : (pre ? 'input[name=paciente]' : 'input[name=fecha_cirugia]'));
+    (first || $('mClose')).focus();
+  }
+
+  async function saveHonForm(form){
+    const err = msg => { const e = $('honErr'); e.textContent = msg; e.hidden = false; };
+    const g = n => (form.querySelector(`[name="${n}"]`)?.value ?? '').trim();
+    const usuario = g('usuario'); if (usuario) store.set(USER_KEY, usuario);
+    const comun = { fecha_cirugia:g('fecha_cirugia'), paciente:g('paciente'), expediente:g('expediente'), aseguradora:g('aseguradora'), autorizacion:g('autorizacion'), cpt:g('cpt'), descripcion:g('descripcion'), notas:g('notas') };
+    if (!comun.fecha_cirugia || !comun.paciente) return err('Captura la fecha y el nombre del paciente.');
+    const filas = [...form.querySelectorAll('.hon-fila')].map(el => ({
+      rol: el.querySelector('[name=rol]').value,
+      medico: el.querySelector('[name=medico]').value.trim(),
+      importe: parseMoney(el.querySelector('[name=importe]').value),
+      calculado: el.querySelector('[name=calculado]').value
+    })).filter(f => f.medico || f.importe);
+    if (!filas.length) return err('Agrega al menos un médico con su importe.');
+    if (filas.some(f => !f.medico || !(f.importe > 0))) return err('Cada médico necesita nombre e importe mayor a cero.');
+    let registros;
+    if (form.dataset.id){
+      const pago = { estatus:g('estatus'), factura:g('factura'), fecha_factura:g('fecha_factura'), fecha_pago:g('fecha_pago'), metodo:g('metodo'), referencia:g('referencia') };
+      if (pago.estatus === 'pagado' && !pago.fecha_pago) pago.fecha_pago = todayISO();
+      registros = [{ id: form.dataset.id, ...comun, ...filas[0], ...pago }];
+    } else {
+      registros = filas.map(f => ({ ...comun, ...f, estatus:'pendiente' }));
+    }
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Guardando…';
+    try{
+      const j = await pagosApi('guardar', { registros, usuario });
+      PAGOS = j.registros || []; closeDetail(); renderHon();
+      if (form.dataset.id) toast('Cambios guardados');
+      else { toast(registros.length === 1 ? 'Pago registrado' : registros.length + ' pagos registrados'); showTab('hon'); }
+    }catch(e){
+      btn.disabled = false; btn.textContent = form.dataset.id ? 'Guardar cambios' : 'Registrar';
+      if (e.code === 'clave'){ pagosError = 'clave'; closeDetail(); renderHon(); showTab('hon'); return; }
+      err('No se pudo guardar: ' + (e.message || 'error de conexión'));
+    }
+  }
+
+  async function honBulkApply(){
+    const ids = [...pagosSel]; if (!ids.length) return;
+    const estatus = $('bulkSt').value;
+    const fecha_pago = $('bulkFecha').value || (estatus === 'pagado' ? todayISO() : '');
+    const btn = $('bulkApply'); btn.disabled = true;
+    try{
+      const j = await pagosApi('estatus', { ids, estatus, fecha_pago: estatus === 'pagado' ? fecha_pago : '', metodo: $('bulkMetodo').value, referencia: $('bulkRef').value.trim(), usuario: store.get(USER_KEY) || '' });
+      PAGOS = j.registros || []; pagosSel.clear(); $('bulkRef').value = '';
+      renderHon(); toast(`${ids.length} registro${ids.length===1?'':'s'}: ${stOf(estatus).label}`);
+    }catch(e){
+      if (e.code === 'clave'){ pagosError = 'clave'; renderHon(); }
+      else toast('No se pudo actualizar: ' + (e.message || 'error'));
+    }finally{ btn.disabled = false; }
+  }
+
+  function exportHonCsv(){
+    const list = honFiltered();
+    if (!list.length){ toast('No hay registros para exportar'); return; }
+    const cols = [['caso','Folio'],['fecha_cirugia','Fecha cirugía'],['medico','Médico'],['rol','Rol'],['paciente','Paciente'],['expediente','Expediente'],['cpt','CPT'],['descripcion','Descripción'],['aseguradora','Aseguradora / póliza'],['autorizacion','Autorización'],['calculado','Calculado'],['importe','Importe a pagar'],['estatus','Estatus'],['factura','Factura'],['fecha_factura','Fecha factura'],['fecha_pago','Fecha pago'],['metodo','Método'],['referencia','Referencia'],['notas','Notas'],['creado_por','Registró']];
+    const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+    const csv = '﻿' + [cols.map(c => q(c[1])).join(',')].concat(list.map(r => cols.map(([k]) => q(k === 'estatus' ? stOf(r[k]).label : r[k])).join(','))).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+    a.download = 'pagos_honorarios_' + todayISO() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function printEstado(medKey){
+    const rows = PAGOS.filter(r => fold(r.medico) === medKey && r.estatus !== 'cancelado').sort((a,b) => String(a.fecha_cirugia).localeCompare(String(b.fecha_cirugia)));
+    if (!rows.length) return;
+    const now = new Date();
+    const pend = rows.filter(isOpen).reduce((s,r) => s + num(r.importe), 0);
+    const pag = rows.filter(r => r.estatus === 'pagado').reduce((s,r) => s + num(r.importe), 0);
+    $('printArea').innerHTML = `
+      <div class="p-head"><div><h2>Estado de cuenta de honorarios médicos</h2><p>Grupo Saint Luke's Hospitals</p></div>
+      <div style="text-align:right"><p><b>Fecha:</b> ${now.toLocaleDateString('es-MX')}</p></div></div>
+      <div class="p-fields"><div>Médico: <b>${esc(rows[0].medico)}</b></div><div>Registros: ${rows.length}</div></div>
+      <table><thead><tr><th>Folio</th><th>Fecha</th><th>Paciente</th><th>CPT</th><th>Rol</th><th>Estatus</th><th>Pago</th><th class="num">Importe</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td>${esc(r.caso)}</td><td>${esc(fmtDay(r.fecha_cirugia))}</td><td>${esc(r.paciente)}</td><td>${esc(r.cpt)}</td><td>${esc(r.rol)}</td><td>${esc(stOf(r.estatus).label)}</td><td>${r.estatus === 'pagado' ? esc(fmtDay(r.fecha_pago)) + (r.referencia ? ' · ' + esc(r.referencia) : '') : ''}</td><td class="num">${money(r.importe)}</td></tr>`).join('')}
+      </tbody></table>
+      <div class="p-total"><span>Pagado</span><span>${money(pag)}</span></div>
+      <div class="p-total"><span>Saldo por pagar</span><span>${money(pend)}</span></div>
+      <div class="p-sign"><div>Elaboró</div><div>Recibí conforme (médico)</div></div>
+      <p class="p-foot">Documento de uso interno generado desde el Catálogo CPT · Seguimiento de pagos de honorarios.</p>`;
+    window.print();
+  }
+
+  function honFromPay(){
+    const s = payState; if (!s) return;
+    const pol = s.sel.length === 1 ? DATA.polizas[s.sel[0][0]].id : (polIndexSelected() >= 0 ? DATA.polizas[polIndexSelected()].id : '');
+    const filas = ROLES.filter(r => payRoles.has(r.key)).map(r => { const v = Math.round(s.cir * R()[r.regla] / R().pct_cirujano * 100) / 100; return { rol:r.label, importe:v, calculado:v }; });
+    openHonForm(null, { cpt:s.o.c, descripcion:s.o.d, aseguradora:pol, filas });
+  }
+  function honFromMulti(){
+    const st = multiState; if (!st || !st.m.priced.length) { toast('Agrega códigos con tarifa'); return; }
+    const m = st.m, n = m.priced.length;
+    const filas = st.team.map(t => { const v = Math.round(t[1] * 100) / 100; return { rol:t[0], importe:v, calculado:v }; });
+    openHonForm(null, { cpt: m.priced.map(x => x.c).join(', '), descripcion: m.priced[0].o.d + (n > 1 ? ` + ${n-1} procedimiento${n>2?'s':''}` : ''), aseguradora: m.pi >= 0 ? DATA.polizas[m.pi].id : '', filas });
+  }
+
+  async function honDelete(){
+    const form = $('honForm'); if (!form || !form.dataset.id) return;
+    if (!confirm('¿Eliminar este registro de pago? Esta acción no se puede deshacer. Si solo no procede, cambia el estatus a «Cancelado».')) return;
+    try{
+      const j = await pagosApi('eliminar', { ids:[form.dataset.id], usuario: store.get(USER_KEY) || '' });
+      PAGOS = j.registros || []; pagosSel.delete(form.dataset.id); closeDetail(); renderHon(); toast('Registro eliminado');
+    }catch(e){ toast('No se pudo eliminar: ' + (e.message || 'error')); }
+  }
+
+  document.addEventListener('click', e => {
+    const h = e.target.closest('[data-hact]');
+    if (h){
+      const a = h.dataset.hact;
+      if (a === 'new') openHonForm(null);
+      else if (a === 'reload') loadPagos();
+      else if (a === 'csv') exportHonCsv();
+      else if (a === 'view'){ pagosView = h.dataset.v; renderHon(); }
+      else if (a === 'fromPay') honFromPay();
+      else if (a === 'fromMulti') honFromMulti();
+      else if (a === 'addfila'){ $('honFilas').insertAdjacentHTML('beforeend', filaHtml({ rol:'Otro' }, true)); $('honFilas').lastElementChild.querySelector('[name=medico]').focus(); }
+      else if (a === 'rmfila'){ const f = h.closest('.hon-fila'); if ($('honFilas').children.length > 1) f.remove(); else f.querySelectorAll('input').forEach(i => { i.value = ''; }); }
+      else if (a === 'cancel') closeDetail();
+      else if (a === 'del') honDelete();
+      else if (a === 'bulkapply') honBulkApply();
+      else if (a === 'bulkclear'){ pagosSel.clear(); renderHon(); }
+      else if (a === 'estado') printEstado(h.dataset.m);
+      else if (a === 'vermed'){ $('honQ').value = h.dataset.n; $('honSt').value = ''; pagosView = 'lista'; renderHon(); }
+      return;
+    }
+    const tr = e.target.closest('#honOut tr[data-hid]');
+    if (tr && !e.target.closest('input,button,a,label')) openHonForm(PAGOS.find(r => r.id === tr.dataset.hid));
+  });
+  $('honOut').addEventListener('change', e => {
+    const c = e.target;
+    if (c.matches('[data-hsel]')){ c.checked ? pagosSel.add(c.dataset.hsel) : pagosSel.delete(c.dataset.hsel); renderHon(); }
+    else if (c.matches('[data-hselall]')){ honFiltered().forEach(r => c.checked ? pagosSel.add(r.id) : pagosSel.delete(r.id)); renderHon(); }
+  });
+  $('honOut').addEventListener('keydown', e => {
+    const tr = e.target.closest('tr[data-hid]');
+    if (tr && e.target === tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openHonForm(PAGOS.find(r => r.id === tr.dataset.hid)); }
+  });
+  document.addEventListener('submit', e => {
+    if (e.target.id === 'honForm'){ e.preventDefault(); saveHonForm(e.target); }
+    else if (e.target.id === 'honLogin'){ e.preventDefault(); store.set(PAGOS_CLAVE_KEY, e.target.clave.value.trim()); loadPagos(); }
+  });
+  $('honQ').addEventListener('input', debounce(renderHon, 120));
+  ['honSt','honRol','honDesde','honHasta'].forEach(id => $(id).addEventListener('change', renderHon));
+  $('bulkSt').addEventListener('change', () => { $('bulkPagoFields').hidden = $('bulkSt').value !== 'pagado'; });
+
+
   // ---------------- Tabs ----------------
   function showTab(name, focus){
     document.querySelectorAll('.tab-btn').forEach(b => { const on = b.dataset.tab === name; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
@@ -1243,6 +1800,7 @@
   renderConfig();
   renderPay(); renderMulti();
   loadCatalog(false).then(fromHash);
+  loadPagos();
 })();
 </script>
 </body>
